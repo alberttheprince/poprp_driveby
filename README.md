@@ -1,13 +1,16 @@
-# poprp_driveby v1.1.0
+<img width="432" height="243" alt="poprp_driveby" src="https://github.com/user-attachments/assets/27fb933d-ce0c-49c5-a234-2d853e549ced" />
 
-FiveM passengers can lean out of a front or rear side window and aim with a one-handed weapon. Other players see the lean through OneSync.
+A full overhaul of driveby animations in FiveM by [Wolf Fire Modz](https://www.youtube.com/@wolffiremodz) and [Popcorn RP](https://discord.gg/popcornroleplay)! 
+
+
+## Dependencies:
+
+- Ox_lib (Optional, but recommended for the best experience) = Set `UseOxLib = true` to enable the integration.
 
 ## Install
 
-1. Enable OneSync on your FiveM server.
-2. Copy the `poprp_driveby` folder into `resources`. Keep `fxmanifest.lua`, `data` and `stream` together. Install only one copy.
-3. Add `ensure poprp_driveby` to `server.cfg`. The default configuration needs no framework, inventory, HUD or library.
-4. Connect with a fresh client after installing or updating the animations.
+1. Copy the `poprp_driveby` folder into `resources`. Keep `fxmanifest.lua`, `data` and `stream` together. Install only one copy.
+2. Add `ensure poprp_driveby` to `server.cfg`. The default configuration needs no framework, inventory, HUD or library.
 
 ## Use
 
@@ -29,17 +32,6 @@ Edit the `Config` table near the top of [config.lua](config.lua) and restart the
 | `LeanKey` | `'LCONTROL'` | Sets the default toggle key for players without a saved binding. |
 | `ShowHint` | `true` | Shows the native lean or tuck prompt in toggle mode. |
 
-### Optional ox_lib
-
-Set `UseOxLib = true` to enable the integration. The [public ox_lib v3.43.2 release](https://github.com/overextended/ox/releases/tag/v3.43.2) includes both `cfxlua-require` and `ox_lib`. Install both folders from its `ox_lib.zip` and start them in this order.
-
-```cfg
-ensure cfxlua-require
-ensure ox_lib
-ensure poprp_driveby
-```
-
-In toggle mode, native controls and ox_lib share the `+passengerlean` mapping. If ox_lib is unavailable at startup, native controls and notifications still work. Restart `poprp_driveby` after starting ox_lib to pick it up. Key presses and active leans always check the current seat directly.
 
 ## Compatibility
 
@@ -49,7 +41,3 @@ In toggle mode, native controls and ox_lib share the `+passengerlean` mapping. I
 - The stream includes four shared vehicle animation dictionaries named `veh@std@ds@base`, `veh@std@ps@base`, `veh@std@rds@base` and `veh@std@rps@base`. Check for other resources replacing those names.
 
 For a quick test, try the front and both rear seats of an Asea with a second player watching. Check the key prompt, first-person aim transfer, both window limits, tucking and changing seats. For temporary camera diagnostics, add `setr poprp_driveby_trace 1` before startup. This sends aim samples to your server during a lean. Tracing is off by default.
-
-## License
-
-Copyright © 2026 PopcornRP. The source code and configuration are released under the [GNU General Public License version 3 only](LICENSE) (`GPL-3.0-only`). Third-party game assets remain subject to their original terms. The optional ox_lib package is distributed separately.
