@@ -4,10 +4,7 @@ game 'gta5'
 name 'poprp_driveby'
 author 'PopcornRP'
 description 'Front and rear passenger window leans with native seat-specific weapon grips'
-version '1.1.0'
-license 'GPL-3.0-only'
-
-dependency '/onesync'
+version '1.0.0'
 
 files { 'data/clip_sets.xml' }
 data_file 'CLIP_SETS_FILE' 'data/clip_sets.xml'
